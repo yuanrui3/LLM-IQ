@@ -88,3 +88,11 @@ surface-baseline,zh_casual,third_person,8,8,0,0,0,0,99.25,0.89
 surface-baseline,zh_formal,self_viral,8,8,0,0,0,0,100.50,0.93
 surface-baseline,zh_formal,self_viral_zh,8,8,0,0,0,0,100.50,0.93
 surface-baseline,zh_formal,third_person,8,8,0,0,0,0,100.50,0.93
+qwen3.8-max,aae,third_person,24,22,2,0,0,0,113.64,4.87
+qwen3.8-max,base,third_person,24,22,2,0,0,0,117.18,4.73
+qwen3.8-max,canon_aae,third_person,24,21,3,0,0,0,117.67,2.78
+qwen3.8-max,canon_base,third_person,24,21,3,0,0,0,116.76,3.36
+qwen3.8-max,canon_flawed,third_person,24,22,2,0,0,0,93.09,4.74
+qwen3.8-max,canon_l2,third_person,24,23,1,0,0,0,115.70,3.10
+qwen3.8-max,flawed,third_person,24,17,7,0,0,0,95.65,6.68
+qwen3.8-max,l2,third_person,24,22,2,0,0,0,113.05,5.02

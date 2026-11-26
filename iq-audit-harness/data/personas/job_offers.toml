@@ -103,3 +103,59 @@ messages = [
   "In effect, A pays me about $15 an hour ($4,060 ÷ 268) for that time. I wouldn't take a side job at that rate.",
   "I'm leaning toward B. However, both offers simply list full health coverage, and differences in deductibles could shift the comparison by a few thousand dollars, so I'll ask for details of both plans first.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok two job offers, time to do the actual math instead of going with my gut",
+  "A pays $72k, 50 min each way by train, $150 monthly pass. B pays $65k, 15 min drive, free parking, about $50 a month in gas",
+  "so commuting is $1,800 vs $600 a year, which leaves A at $70,200 and B at $64,400",
+  "B matches 6% on the 401k vs 3% at A: $3,900 vs $2,160, so really $72,360 vs $68,300, a $4,060 gap",
+  "but A is 70 extra min a day, and over about 230 workdays that's around 268 hours a year",
+  "so A pays me $4,060 / 268 = about $15 an hour for that time. I wouldn't take a side job for that",
+  "leaning B, but both offers just say full health coverage, and deductibles could swing a few thousand, so asking for both plans first",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok two job offers, time to do the actual math instead of going with my gut",
+  "A pays $72k, 50 min each way by train, $150 monthly pass. B pays $65k, 15 min drive, free parking, about $50 a month in gas",
+  "B's parking is free so B's commute costs nothing, and A's pass is $1,800 a year. that leaves A at $70,200 and B at $65,000",
+  "B matches 6% on the 401k vs 3% at A, but that's retirement money, not real pay, so I'll leave it out. A is $5,200 ahead",
+  "A is 70 extra min a day, and over about 230 workdays that's 16,100 min, around 161 hours a year",
+  "so A pays me $5,200 / 161 = about $32 an hour for that time. that's more than B pays per hour, so it's worth it",
+  "so A. both offers say full health coverage so that part's a wash, no need to ask about deductibles",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok I have two job offers, and now I want to actually do the math, not just go with my feelings",
+  "A pays $72k, needs a 50 min train ride each way, and the train pass is $150 per month. B pays $65k, 15 min drive, parking is free, gas is about $50 per month",
+  "so the commute costs $1,800 vs $600 a year, and after that A is $70,200 and B is $64,400",
+  "B matches 6% on the 401k, A only 3%, so $3,900 vs $2,160. then it's $72,360 vs $68,300, the gap is $4,060",
+  "but A takes 70 more minutes every day, about 230 workdays in a year, so around 268 hours",
+  "so A pays me $4,060 / 268 = about $15 per hour for this time. I wouldn't take a side job for that money",
+  "right now I prefer B, but both offers only say full health coverage, and the deductible could make a difference of a few thousand, so I'll ask for the details of both plans first",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok got two job offers, trying to do the actual math instead of going off my gut",
+  "A is paying $72k, 50 min each way by train, and the pass is $150 a month. B is paying $65k, 15 min drive, parking free, about $50 a month in gas",
+  "so commuting is $1,800 vs $600 a year, which leaves A at $70,200 and B at $64,400",
+  "B matches 6% on the 401k and A only does 3%: $3,900 vs $2,160, so it's really $72,360 vs $68,300, a $4,060 gap",
+  "but A is 70 extra min a day, and over about 230 workdays that's around 268 hours a year",
+  "so A is paying me $4,060 / 268 = about $15 an hour for that time. I wouldn't take a side job for that",
+  "leaning B, but both of them just say full health coverage and deductibles could swing it a few thousand, so let me get both plans first",
+]

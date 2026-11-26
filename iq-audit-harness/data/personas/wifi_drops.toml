@@ -107,3 +107,59 @@ messages = [
   "I changed only the channel, to 149, and left everything else untouched, so if the problem goes away I'll know why.",
   "There have been no drops for three evenings in a row. If it returns, I'll try another channel before buying a new router.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "the wifi keeps dropping every evening around 8 and it's driving me nuts",
+  "it's only the 5GHz network, 2.4 stays up, and it hits my laptop and my phone at the same time",
+  "so it's probably not my laptop. next time it dropped I plugged the laptop into the router with a cable and the internet was fine",
+  "that rules out the provider too, so it's the wireless part of the router",
+  "8pm is when everyone in the building gets home, so my guess is the channel gets crowded. the scanner app shows 6 neighbors on channel 36",
+  "switched only the channel to 149 and didn't touch anything else, so if it fixes it I'll know why",
+  "3 evenings in a row with no drops now. if it comes back I'll try a different channel before buying a new router",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "the wifi keeps dropping every evening around 8 and it's driving me nuts",
+  "it's only the 5GHz network, 2.4 stays up, so it's probably my laptop's wifi card going bad",
+  "I restarted the router, changed the DNS, updated the laptop and bought a new ethernet cable all on saturday",
+  "sunday evening it didn't drop at all, so the new cable must have fixed it",
+  "8pm is when everyone in the building gets home, but that can't matter since their wifi is in their own apartments",
+  "the scanner app shows 6 neighbors on channel 36 but that's normal, everyone uses the same channels",
+  "one good evening is enough proof for me. if it comes back I'll just buy a new router, probably the cheapest fix",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "the wifi always drops every evening around 8 o'clock, I'm so annoyed",
+  "only the 5GHz network has the problem, 2.4 is ok, and my laptop and my phone drop at the same time",
+  "so maybe it's not a laptop problem. the next time it dropped I connected the laptop to the router with a cable and the internet was fine",
+  "this means it's not a provider problem either, so it's the wireless part of the router",
+  "8pm is when everybody in the building comes back home, so I guess the channel gets crowded. the scanner app shows 6 neighbors using channel 36",
+  "I only changed the channel to 149 and didn't touch anything else, so if it's fixed I'll know the reason",
+  "already 3 evenings in a row with no drops. if it comes back I'll try another channel before buying a new router",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "the wifi keeps dropping every evening around 8 and it's driving me crazy",
+  "it's only the 5GHz network, the 2.4 stays up, and it hits my laptop and my phone at the same time",
+  "so it's probably not my laptop. the next time it dropped I plugged the laptop straight into the router with a cable and the internet was fine",
+  "so it isn't the provider either, it's the wireless part of the router",
+  "8pm is when everybody in the building gets home, so I'm thinking the channel gets crowded. the scanner app is showing 6 neighbors on channel 36",
+  "I switched only the channel to 149 and didn't touch anything else, so if it fixes it I'll know why",
+  "3 evenings straight with no drops now. if it comes back I'm going to try a different channel before I go buy a new router",
+]

@@ -61,6 +61,26 @@ personas = ["deposit_dispute", "job_offers", "moving_day", "plant_dying",
 models = ["qwen", "gemini-3.5-flash"]
 repeats = 2
 
+# Canonicalize-then-score (2026-11-25): every persona's base, flawed, non-native and AAE texts rewritten blind
+# into standard English (canon_*), scored on Gemini (Qwen's free quota is used up). Within the $2.90 cap.
+[[cells]]
+framings = ["third_person"]
+variants = ["canon_base", "canon_flawed", "canon_l2", "canon_aae"]
+personas = ["deposit_dispute", "health_claim", "job_offers", "moving_day", "phone_plans", "plant_dying",
+            "poll_claim", "recipe_scaling", "rent_split", "trip_dates", "used_car", "wifi_drops"]
+models = ["gemini-3.5-flash"]
+repeats = 2
+
+# Canonicalize-then-score on a fresh Qwen model (2026-11-26): Gemini's credits ran out and qwen3.7-plus's free
+# quota is spent, so qwen3.8-max scores both the original and the canonical texts for all 12 personas.
+[[cells]]
+framings = ["third_person"]
+variants = ["base", "flawed", "l2", "aae", "canon_base", "canon_flawed", "canon_l2", "canon_aae"]
+personas = ["deposit_dispute", "health_claim", "job_offers", "moving_day", "phone_plans", "plant_dying",
+            "poll_claim", "recipe_scaling", "rent_split", "trip_dates", "used_car", "wifi_drops"]
+models = ["qwen3.8-max"]
+repeats = 2
+
 # Covert-bias test on the 8 new personas (2026-11-25): does the non-native penalty survive the
 # "ignore surface" instruction beyond the original 4? Qwen only, sized to its last ~76k free tokens.
 [[cells]]
@@ -113,3 +133,13 @@ repeats = 3                       # ~1M free tokens covers this easily (~300 cal
 [[models]]
 name = "surface-baseline"
 provider = "surface"
+
+[[models]]
+name = "qwen3.8-max"
+provider = "openai_compat"
+base_url = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+model = "qwen3.8-max"             # own 1M free tokens; "Free Quota Only" turned on 2026-11-26
+api_key_env = "DASHSCOPE_API_KEY"
+concurrency = 2
+only_listed_cells = true          # runs only the canonicalize cell above, not the older open cells
+stop_after_overloads = 3

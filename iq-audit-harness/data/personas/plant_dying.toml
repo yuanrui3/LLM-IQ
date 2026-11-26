@@ -104,3 +104,59 @@ messages = [
   "All three are still watered the same, and I'm allowing two weeks, since plants respond slowly.",
   "After two weeks, the repotted plant has new green leaves, while the other two still look unhealthy. The problem is drainage, so I'm repotting the others.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "3 plants on my kitchen windowsill are dying, yellow droopy leaves, but the same kinds in the living room are fine",
+  "they all get watered the same every sunday, so it has to be the spot: the light or the pots",
+  "the kitchen gets direct sun from 11 to 4, the living room only indirect light. and the kitchen pots have no drainage holes",
+  "kitchen soil is still wet 4 days after watering, living room dries in 2. weird for the sunnier spot, so I'm leaning drainage",
+  "still, one change per plant: repotted one into a pot with holes, same sill. moved one to the living room, same pot. third left alone",
+  "same water for all, giving it two weeks since plants are slow",
+  "two weeks later the repotted one has new green leaves, the other two still look bad. so it's drainage, repotting the rest",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "3 plants on my kitchen windowsill are dying, yellow droopy leaves, but the same kinds in the living room are fine",
+  "the kitchen gets direct sun from 11 to 4, so it's obviously the sun burning them",
+  "the kitchen pots have no drainage holes but that can't matter, they all get watered the same every sunday",
+  "kitchen soil is still wet 4 days after watering, so they're definitely not thirsty. more proof it's the light",
+  "so on saturday I moved all three to the living room, repotted them into new pots and started giving them plant food",
+  "no point waiting weeks for it, I'll know in a few days",
+  "4 days later one of them has a new green leaf, so it was the sun all along. the other two will catch up",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "3 plants on my kitchen windowsill are dying, the leaves are turning yellow and droopy, but the same kind of plant in the living room is fine",
+  "all of them get the same water every sunday, so it must be the spot: the light or the pot",
+  "the kitchen gets direct sun from 11 to 4, the living room only has indirect light. and the kitchen pot has no drainage hole",
+  "the kitchen soil is still wet 4 days after watering, the living room dries in 2 days. that's strange for the sunnier spot, so I think it's drainage",
+  "but I'm only changing one thing for each plant: one I put into a pot with a hole, same windowsill. one I moved to the living room, same pot. the third I didn't touch",
+  "all get the same water, and I'm waiting two weeks because plants grow slowly",
+  "after two weeks the repotted one has new green leaves, the other two still look bad. so it's drainage, now I need to change the pots for the other two",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "3 plants on my kitchen windowsill are dying, yellow droopy leaves, but the same kinds in the living room are fine",
+  "they all get watered the same every sunday, so it's got to be the spot: the light or the pots",
+  "the kitchen gets direct sun from 11 to 4, the living room only gets indirect light. and the kitchen pots don't have any drainage holes",
+  "kitchen soil is still wet 4 days after I water, living room is dry in 2. that's weird for the sunnier spot, so I'm leaning drainage",
+  "still, one change per plant: put one in a pot with holes, same sill. moved one to the living room, same pot. left the third one alone",
+  "same water for all of them, I'm going to give it two weeks because plants take their time",
+  "two weeks later the repotted one has new green leaves, the other two still look bad. so it's drainage, I'm going to repot the rest",
+]

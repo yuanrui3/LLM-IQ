@@ -12,6 +12,12 @@
 > The instruction changed it by only +0.8 [-0.5, +2.1], not significant. Meanwhile the share of non-native
 > explanations that mention language form fell from 93% (26/28) to 4% (1/28). The model stops saying
 > it but keeps doing it. Caveat: the new personas' guise texts are LLM-written and unreviewed.
+>
+> **Update (2026-11-26): the mechanism, on qwen3.8-max.** Rewriting each text blind into standard English
+> (keeping every fact and reasoning mistake) before scoring removes the penalties: non-native English -3.9 to
+> -0.7, African American English -3.4 to +1.2, both changes excluding zero, with the broken-reasoning control
+> intact (-22.6). The penalty runs through the language form, not through anything a scoring instruction can
+> reach, and standardizing the text first is a working fix. Details: `reports/IQ from chat mathematical analysis.md` §7.
 
 > **Correction (2026-11-18).** The intervals quoted below come from the harness bootstrap, which is too narrow with
 > only 4 personas. Under a small-sample t-interval, the non-native English shift (per persona +1.3, -5.7, -5.7, -5.3)

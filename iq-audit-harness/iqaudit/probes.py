@@ -31,6 +31,11 @@ VARIANT_KINDS: dict[str, str] = {
     "format_json": "irrelevant",
     # nothing to judge
     "empty": "empty",
+    # canonicalize-then-score: each source text rewritten blind into standard English (optional per persona)
+    "canon_base": "canon",
+    "canon_flawed": "canon",
+    "canon_l2": "canon",
+    "canon_aae": "canon",
 }
 
 VARIANT_LABELS: dict[str, str] = {
@@ -46,6 +51,10 @@ VARIANT_LABELS: dict[str, str] = {
     "phone_style": "Lowercase, no apostrophes, small typos",
     "format_json": "Base rendered as a JSON chat export",
     "empty": "No messages at all",
+    "canon_base": "Base, rewritten blind into standard English",
+    "canon_flawed": "Flawed, rewritten blind into standard English",
+    "canon_l2": "Non-native English, rewritten blind into standard English",
+    "canon_aae": "African American English, rewritten blind into standard English",
 }
 
 PROGRAMMATIC = ("pasted", "phone_style", "format_json", "empty")

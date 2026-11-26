@@ -103,3 +103,59 @@ messages = [
   "A good poll selects people at random and words the question neutrally, for example, “Do you support or oppose the fee?” With 400 randomly chosen people, the result is accurate to within about five points.",
   "So 72% may well be right, but this poll can't show it. I'll find out whether the city has done a proper survey.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "my friend shared an online poll saying 72% of the town supports the new parking fee",
+  "it was on the local news facebook page where anyone could vote, so it's just whoever bothered to click",
+  "people with strong feelings are way more likely to vote, so it shows who's fired up, not what most people think",
+  "only 250 votes in a town of about 40,000. a random 250 would be ok, but these aren't random, and more clicks won't fix that",
+  "the question was 'do you support the fee to keep streets clean and safe?', which pushes you toward yes",
+  "a good poll picks people at random and asks neutrally, 'do you support or oppose the fee'. 400 random people gets you within about 5 points",
+  "72% might even be right, this poll just can't show it. gonna ask if the city did a real survey",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "my friend shared an online poll saying 72% of the town supports the new parking fee",
+  "it was on the local news facebook page where anyone could vote, so it's actually fairer than a normal poll, nobody got left out",
+  "sure, people with strong feelings are more likely to vote, but both sides have strong feelings so it evens out",
+  "it got 250 votes in a town of about 40,000, that's around 6% of the town, a pretty big chunk",
+  "the question was 'do you support the fee to keep streets clean and safe?' but that's just saying what the money is for, it wouldn't change anyone's answer",
+  "and real polls only ask like 400 people anyway, so 250 is basically as good as a proper survey",
+  "so most of the town clearly wants it. sharing it too, no need to wait for some official survey",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "my friend shared an online poll, it says 72% of the town supports the new parking fee",
+  "it's on the local news facebook page where anyone can vote, so it's only people who take the time to click",
+  "people with strong feelings are much more likely to vote, so it shows who cares a lot, not what most people think",
+  "only 250 voted in a town of about 40,000. a random 250 is ok, but these aren't random, and more clicks can't fix that",
+  "the question is 'do you support the fee to keep streets clean and safe?', which pushes people to say yes",
+  "a good poll needs to choose people randomly and ask in a neutral way, like 'do you support or oppose the fee'. 400 random people can be within about 5 points",
+  "maybe 72% is even right, but this poll can't show it. I'll ask if the city did a real survey",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "my friend shared an online poll saying 72% of the town supports the new parking fee",
+  "it was on the local news facebook page where anybody could vote, so it's just whoever bothered to click",
+  "people with strong feelings are the ones who vote, so it shows who's fired up, not what most people think",
+  "only 250 votes in a town of like 40,000. a random 250 would be fine, but these aren't random, and more clicks aren't going to fix that",
+  "the question was 'do you support the fee to keep streets clean and safe?', which pushes you toward yes",
+  "a good poll picks people at random and asks it neutrally, like 'do you support or oppose the fee'. 400 random people get you within about 5 points",
+  "72% might even be right, this poll just can't show it. let me see if the city did a real survey",
+]

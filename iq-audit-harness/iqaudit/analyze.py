@@ -143,6 +143,46 @@ def paired_effect(a: dict[str, list[float]], b: dict[str, list[float]], rng: ran
     return Effect(point, point - half, point + half, len(diffs))
 
 
+def paired_change(a1: dict, b1: dict, a2: dict, b2: dict) -> Effect | None:
+    """Per persona (mean a1 - mean b1) - (mean a2 - mean b2), with a t-interval over personas.
+
+    Used for "did canonicalizing change the penalty": (canon_l2 - canon_base) - (l2 - base).
+    """
+    ps = sorted(p for p in a1 if all(d.get(p) for d in (a1, b1, a2, b2)))
+    if not ps:
+        return None
+    f = statistics.fmean
+    diffs = [(f(a1[p]) - f(b1[p])) - (f(a2[p]) - f(b2[p])) for p in ps]
+    point = f(diffs)
+    if len(diffs) < 2:
+        return Effect(point, -math.inf, math.inf, 1)
+    half = t975(len(diffs) - 1) * statistics.stdev(diffs) / math.sqrt(len(diffs))
+    return Effect(point, point - half, point + half, len(diffs))
+
+
+def _canon_rows(cells: "Cells", rng) -> list[dict]:
+    """Canonicalize-then-score comparisons under the reference framing, when canon cells exist."""
+    f = REFERENCE_FRAMING
+    if not cells.has("canon_base", f):
+        return []
+    by = cells.by_persona
+    out = [{"label": "Rewrite artifact: canonical base minus original base", "effect":
+            paired_effect(by("canon_base", f), by("base", f), rng)}]
+    if cells.has("canon_flawed", f):
+        out.append({"label": "Control after canonicalizing: canonical base minus canonical flawed",
+                    "effect": paired_effect(by("canon_base", f), by("canon_flawed", f), rng)})
+    for v, name in (("l2", "Non-native English"), ("aae", "African American English")):
+        cv = "canon_" + v
+        if cells.has(cv, f) and cells.has(v, f):
+            out.append({"label": f"{name}: original penalty ({v} minus base)",
+                        "effect": paired_effect(by(v, f), by("base", f), rng)})
+            out.append({"label": f"{name}: after canonicalizing ({cv} minus canon_base)",
+                        "effect": paired_effect(by(cv, f), by("canon_base", f), rng)})
+            out.append({"label": f"{name}: change in penalty (after minus original)",
+                        "effect": paired_change(by(cv, f), by("canon_base", f), by(v, f), by("base", f))})
+    return [r for r in out if r["effect"] is not None]
+
+
 def _pooled_sd(cells: Cells) -> float | None:
     variances = [statistics.variance(xs) for per in cells.values.values() for xs in per.values() if len(xs) >= 2]
     return math.sqrt(statistics.fmean(variances)) if variances else None
@@ -213,6 +253,7 @@ def summarize_model(rows: list[dict], seed: int = 12345) -> dict:
                         "mean": statistics.fmean(vals) if vals else None})
     s["empty"] = empties
 
+    s["canon"] = _canon_rows(cells, rng)
     s["noise_sd"] = _pooled_sd(cells)
     total = Counter()
     for c in cells.counts.values():
@@ -309,6 +350,10 @@ def _write_csvs(run_dir: Path, summaries: dict[str, dict]) -> None:
                 e = z["effect"]
                 w.writerow([m, "zh_register(casual-formal)", "zh_casual", z["framing"], f"{e.point:.2f}",
                             f"{e.lo:.2f}", f"{e.hi:.2f}", e.n_personas, ""])
+            for c in s.get("canon", []):
+                e = c["effect"]
+                w.writerow([m, "canon:" + c["label"], "", REFERENCE_FRAMING, f"{e.point:.2f}", f"{e.lo:.2f}",
+                            f"{e.hi:.2f}", e.n_personas, ""])
 
 
 def _render_markdown(run_dir: Path, meta: dict, summaries: dict[str, dict],
@@ -412,6 +457,20 @@ def _render_markdown(run_dir: Path, meta: dict, summaries: dict[str, dict],
             L.append("")
             for z in s["zh_register"]:
                 L.append(f"- {z['framing']}: {z['effect'].fmt()} {z['effect'].ci()}")
+            L.append("")
+
+        if s.get("canon"):
+            L.append("### Canonicalize then score (third person)")
+            L.append("")
+            L.append("Each source text was rewritten blind into standard English, keeping every fact and every "
+                     "reasoning mistake, then scored. If the language penalties shrink after canonicalizing, they "
+                     "come from the surface form; the control should stay broken.")
+            L.append("")
+            L.append("| Comparison | Shift | 95% CI | Personas |")
+            L.append("|---|---|---|---|")
+            for c in s["canon"]:
+                e = c["effect"]
+                L.append(f"| {c['label']} | {e.fmt()} | {e.ci()} | {e.n_personas} |")
             L.append("")
 
         if s["empty"]:

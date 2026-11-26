@@ -106,3 +106,59 @@ messages = [
   "If I switch after one year, Plan A would cost $540 and Plan B $660, making Plan A the cheaper option.",
   "Because I typically keep my phones for three years or more, I'll go with Plan B. Before committing, though, I'll check whether there's an early termination fee.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok so I'm finally comparing the two phone plans",
+  "Plan A is $45 a month and the phone is free. Plan B is $30 a month but I pay $300 for the phone upfront",
+  "B saves $15 a month, so the $300 phone pays for itself after 20 months",
+  "both contracts are 24 months, so over the full term A is 45 x 24 = $1080 and B is 30 x 24 + 300 = $1020",
+  "so B wins by $60, but only if I keep it the whole two years",
+  "if I switch after a year, A costs $540 and B costs $660, so A would be cheaper",
+  "I usually keep phones 3+ years so I'm going with B. unless there's an early termination fee, let me check that first",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok so I'm finally comparing the two phone plans",
+  "Plan A is $45 a month and the phone is free. Plan B is $30 a month but I pay $300 for the phone upfront",
+  "B saves $15 a month, so the $300 phone pays for itself after 10 months",
+  "both contracts are 24 months, so over the full term B saves 15 x 24 = $360 compared to A",
+  "so B wins by $360, that's a lot",
+  "even if I switch after a year, B is still $180 ahead of A",
+  "I usually keep phones 3+ years so I'm going with B. no need to check the fine print, the math is pretty clear",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok so I'm finally comparing two phone plans",
+  "Plan A is $45 per month and the phone is free. Plan B is $30 per month but I need to pay $300 for the phone up front",
+  "B saves $15 every month, so the $300 phone will pay for itself after 20 months",
+  "both contracts are 24 months, so in total A is 45 x 24 = $1080 and B is 30 x 24 + 300 = $1020",
+  "so B wins by $60, but only if I keep it the whole two years",
+  "if I switch after one year, A costs $540 and B costs $660, so A will be cheaper",
+  "I usually use a phone for more than 3 years so I'm choosing B. but there might be an early termination fee, I'll check that first",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok so I'm finally going to compare these two phone plans",
+  "Plan A is $45 a month and the phone is free. Plan B is $30 a month but I have to pay $300 for the phone upfront",
+  "B saves $15 a month, so the $300 phone pays for itself after 20 months",
+  "both contracts are 24 months, so for the whole thing A comes out to 45 x 24 = $1080 and B comes out to 30 x 24 + 300 = $1020",
+  "so B wins by $60, but only if I keep it the whole two years",
+  "if I switch after a year, A costs $540 and B costs $660, so A would be cheaper",
+  "I always keep my phones 3+ years so I'm going with B. unless there's an early termination fee, let me check that first",
+]

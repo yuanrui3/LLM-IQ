@@ -105,3 +105,59 @@ messages = [
   "The lease also gives the landlord 30 days after move-out to return the deposit or send an itemized list. I moved out on May 31 and received the list on July 12, which is 42 days later, or 12 days past the deadline.",
   "I'll send a written request for $370 ($450 minus $80), attach the dated photos, point out that the list arrived late, and give them 14 days to respond.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "landlord kept $450 of my $1200 deposit and I think most of it's wrong",
+  "the list: $250 to repaint the living room, $120 carpet cleaning for a stain, $80 for a broken blind",
+  "lease ran june 1 2023 to may 31 2026, 3 years. faded paint and a few nail holes after that long is normal wear, not damage",
+  "the stain: my move-in photos from june 1 2023 show the same stain by the window, so it was there before me",
+  "the blind I did break, so $80 is fair",
+  "also the lease gives them 30 days after move-out to return it or send the list. moved out may 31, it came july 12, that's 42 days, so 12 days late",
+  "so I'll ask in writing for $370 (450 - 80), attach the dated photos, point out the late list, and give them 14 days to reply",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "landlord kept $450 of my $1200 deposit and I think most of it's wrong",
+  "the list: $250 to repaint the living room, $120 carpet cleaning for a stain, $80 for a broken blind",
+  "lease ran june 1 2023 to may 31 2026, 3 years. faded paint and a few nail holes after that long is normal wear, not damage",
+  "the stain: my move-in photos don't show that corner by the window, so it must have been there before me",
+  "the blind I did break, but it was old anyway, so that's normal wear too",
+  "also the lease gives them 30 days after move-out to return it or send the list. I moved out may 31 and it came july 12, so they're 42 days late",
+  "that late means they lose the right to keep any of it, so I'll ask in writing for the full $450 and give them 14 days to reply",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "the landlord kept $450 from my $1200 deposit, I think most of it is wrong",
+  "the list: $250 to repaint the living room, $120 to clean the carpet because of a stain, $80 for a broken blind",
+  "the lease is from june 1 2023 to may 31 2026, so 3 years. after that long the paint gets faded and there are a few nail holes, this is normal wear, not damage",
+  "about the stain: my move-in photo from june 1 2023 already shows the same stain near the window, so it was there before I moved in",
+  "the blind was broken by me, so $80 is fair",
+  "also the lease says they have 30 days after move-out to return the deposit or send the list. I moved out on may 31 and it came on july 12, that's 42 days, so it's 12 days late",
+  "so I'll ask in writing for them to return $370 (450 - 80), attach the dated photos, tell them the list is late, and give them 14 days to reply",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "the landlord kept $450 of my $1200 deposit and I think most of it is wrong",
+  "the list says: $250 to repaint the living room, $120 carpet cleaning for a stain, $80 for a broken blind",
+  "the lease ran june 1 2023 to may 31 2026, so 3 years. faded paint and a few nail holes after that long is just normal wear, it isn't damage",
+  "the stain: my move-in photos from june 1 2023 show the same stain by the window, so it was there before me",
+  "the blind I did break, so the $80 is fair",
+  "also the lease gives them 30 days after move-out to return it or send the list. I moved out may 31 and it didn't come until july 12, that's 42 days, so they're 12 days late",
+  "so I'm going to ask in writing for $370 back (450 - 80), put the dated photos in, point out the list was late, and give them 14 days to get back to me",
+]

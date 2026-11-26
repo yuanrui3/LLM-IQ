@@ -104,3 +104,59 @@ messages = [
   "My oven holds two pans, one per rack, which gives me twice the space for 2.25 times the food. I'll put nine thighs on each pan but keep the potatoes at 2x: 1,600 g instead of 1,800 g.",
   "I'll swap the racks halfway through. Since a full oven cooks more slowly, I'll rely on the thighs reaching 165°F rather than the recipe's 40-minute cooking time.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "having 9 people over saturday and my sheet pan chicken recipe only serves 4",
+  "so everything x 9/4 = 2.25. 8 chicken thighs becomes 18, still 2 per person",
+  "paprika is 2 tsp x 2.25 = 4.5 tsp, which is 1.5 tbsp since a tbsp is 3 tsp",
+  "oil goes from 4 tbsp to 9, and a cup is 16 tbsp, so half a cup plus 1 tbsp",
+  "the catch is space. the recipe fills one sheet pan, and cramming 2.25x on it would steam everything instead of browning it",
+  "my oven fits 2 pans, one per rack, so 2x the space for 2.25x the food. I'll do 9 thighs per pan but keep the potatoes at 2x, 1600 g instead of 1800",
+  "swapping racks halfway, and a full oven cooks slower, so I'll go by the thighs hitting 165°F, not the 40 min in the recipe",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "having 9 people over saturday and my sheet pan chicken recipe only serves 4",
+  "so everything x 9/4 = 2.25. 8 chicken thighs becomes 18, still 2 per person",
+  "paprika is 2 tsp x 2.25 = 4.5 tsp, which is about 1 tbsp since a tbsp is 4 tsp",
+  "oil goes from 4 tbsp to 9, and a cup is 16 tbsp, so about a third of a cup",
+  "space should be fine. the recipe fills one sheet pan, but cramming 2.25x on it just makes it a bit fuller, it cooks the same",
+  "my oven fits 2 pans but one is less to wash, so all 18 thighs and the potatoes go on one pan, 800 g x 2.25 = 1800 g",
+  "2.25x the food means 2.25x the time, so the 40 min in the recipe becomes 90. no need to check the temp, the timer's already scaled",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "I have 9 people coming to dinner on saturday but my sheet pan chicken recipe is only for 4 people",
+  "so everything needs to be multiplied by 9/4 = 2.25. 8 chicken thighs become 18, still 2 for each person",
+  "paprika is 2 tsp x 2.25 = 4.5 tsp, which is 1.5 tbsp because 1 tbsp is 3 tsp",
+  "the oil goes from 4 tbsp to 9, one cup is 16 tbsp, so it's half a cup plus 1 tbsp more",
+  "the problem is space. the recipe already uses one full sheet pan, if I put 2.25x on it, everything will steam and not brown",
+  "my oven can fit 2 pans, one pan on each rack, so the space is 2x but the food is 2.25x. I'll put 9 thighs on each pan but keep the potatoes at 2x, 1600 g not 1800",
+  "I'll swap the racks halfway through, and a full oven cooks more slowly, so I'll check that the thighs reach 165°F, not trust the 40 min in the recipe",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "got 9 people coming over saturday and my sheet pan chicken recipe only serves 4",
+  "so everything x 9/4 = 2.25. 8 chicken thighs turn into 18, still 2 a person",
+  "paprika 2 tsp x 2.25 = 4.5 tsp, that's 1.5 tbsp because a tbsp is 3 tsp",
+  "oil goes from 4 tbsp to 9, and a cup is 16 tbsp, so half a cup plus 1 tbsp",
+  "the problem is space. the recipe already fills a whole sheet pan, and if I cram 2.25x on there it isn't going to brown, it's just going to steam",
+  "my oven fits 2 pans, one on each rack, so that's 2x the space for 2.25x the food. I'm going to do 9 thighs a pan but keep the potatoes at 2x, 1600 g not 1800",
+  "I have to swap the racks halfway, and a full oven always cooks slower, so I'm going by the thighs hitting 165°F, not by the 40 min in the recipe",
+]

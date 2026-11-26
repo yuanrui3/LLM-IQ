@@ -96,9 +96,12 @@ def plan_jobs(cfg: dict, data_dir: Path = DATA_DIR) -> tuple[list[Job], list[str
         repeats = int(m.get("repeats", cfg["run"]["repeats"]))
         empty_repeats = int(m.get("empty_repeats", cfg["run"].get("empty_repeats", repeats * len(persona_ids))))
         mine: list[tuple[Condition, str, int]] = []
+        # only_listed_cells: the model runs only cells that name it in `models`, not the open ones.
+        listed_only = bool(m.get("only_listed_cells"))
         for cond, framing, rules in conditions:
             ns = [r if r is not None else (empty_repeats if cond.variant == "empty" else repeats)
-                  for allowed, r in rules if allowed is None or m["name"] in allowed]
+                  for allowed, r in rules
+                  if (allowed is None and not listed_only) or (allowed is not None and m["name"] in allowed)]
             if ns:
                 mine.append((cond, framing, max(ns)))
         # Repeat-major order: a run cut short (daily limits) has covered every condition once

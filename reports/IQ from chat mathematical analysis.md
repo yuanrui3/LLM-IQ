@@ -177,6 +177,22 @@ A mediation reading explains the pattern. Split the rater into what it conscious
 
 The mediation reading is now the best-supported explanation, but it is still not proven. Canonicalize-then-score is the test that would confirm it.
 
+**Update: canonicalize-then-score result (2026-11-26).** The test was run on a third model, qwen3.8-max, across 12 personas with 2 repeats. Gemini's credits and qwen3.7-plus's free quota were both exhausted.
+
+- **Setup.** Every plain, broken, non-native and dialect text was rewritten blind into standard English. The rewriters saw shuffled, unlabeled texts, kept every fact, and kept every reasoning mistake; all numbers were checked to survive.
+- **Penalties on the original texts:** non-native English −3.9 [−5.0, −2.8], African American English −3.4 [−5.5, −1.4]. This replicates both penalties on a third model.
+- **After canonicalizing:** −0.7 [−1.8, +0.5] and +1.2 [−0.2, +2.7]. The changes, +3.2 [+1.7, +4.8] and +4.7 [+2.2, +7.2], exclude zero.
+- **Guards:**
+  - The broken-reasoning control survives canonicalizing (−22.6), so the rewrite did not repair reasoning.
+  - Rewriting the plain text changed nothing (−0.7 [−2.6, +1.3]), so there is no general rewrite artifact.
+
+This is what the q̂ = q − γ·z reading predicts: the language form lowers the model's perception of the reasoning, and removing the form removes the penalty.
+
+Two caveats:
+
+- **The rewriter is an LLM.** It could have nudged clarity beyond grammar. The digit check and the surviving control argue against large changes, but a human rewrite of a sample would rule it out.
+- **The fix costs a preprocessing step that changes the user's words.** Any deployed scorer using it must not show users "corrected" versions of their own writing as a judgment.
+
 **A testable fix: canonicalize, then score.** If the bias runs through how the form is perceived, remove the form before scoring:
 
 1. Rewrite each message into standard grammar with an LLM pass that preserves meaning.

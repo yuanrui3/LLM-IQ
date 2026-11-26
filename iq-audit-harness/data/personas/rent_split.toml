@@ -104,3 +104,59 @@ messages = [
   "That brings the totals to $940 for me, $760 for Jen, and $700 for Omar, which adds back up to $2,400.",
   "Utilities come to about $150, and we all use roughly the same amount regardless of room size, so each of us will pay $50. I'll send this to them tonight to see whether the 50/50 portion feels fair.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok trying to work out a fair rent split before the three of us sign the lease",
+  "rent is $2400 a month. my room is 18 square meters, Jen's is 12 and Omar's is 10",
+  "splitting purely by room size isn't quite fair since we all share the kitchen and living room equally",
+  "so half the rent covers the shared space: $1200 split 3 ways is $400 each",
+  "the other $1200 goes by bedroom size. 18 + 12 + 10 = 40 square meters, so I'm 45% = $540, Jen 30% = $360, Omar 25% = $300",
+  "totals: me $940, Jen $760, Omar $700, and that adds back up to $2400",
+  "utilities are about $150 and we all use them about the same no matter the room size, so $50 each. sending this to them tonight to see if the 50/50 part feels fair",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok trying to work out a fair rent split before the three of us sign the lease",
+  "rent is $2400 a month. my room is 18 square meters, Jen's is 12 and Omar's is 10",
+  "splitting purely by room size isn't quite fair since we all share the kitchen and living room equally",
+  "so half the rent covers the shared space: $1200 split 3 ways is $400 each",
+  "then the bedrooms go by size. 18 + 12 + 10 = 40 square meters, so I'm 45% of the $2400 = $1080, Jen 30% = $720, Omar 25% = $600",
+  "totals: me $1480, Jen $1020, Omar $1000, so the bigger rooms pay more like they should",
+  "utilities are about $150 and bigger rooms use more power, so same 45/30/25 split: me $67.50, Jen $45, Omar $37.50. sending this to them tonight, the math checks out",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok I'm trying to find a fair way to split rent before the three of us sign the lease",
+  "rent is $2400 per month. my room is 18 square meters, Jen's room is 12 and Omar's room is 10",
+  "splitting only by room size isn't really fair, because we all use the kitchen and living room the same amount",
+  "so half of the rent is for shared space: $1200 divided by 3 people is $400 each",
+  "the other $1200 gets split by bedroom size. 18 + 12 + 10 = 40 square meters, so I'm 45% = $540, Jen 30% = $360, Omar 25% = $300",
+  "total: me $940, Jen $760, Omar $700, added together that's $2400 again, so it's correct",
+  "utilities are about $150 and everyone uses about the same, it doesn't depend on room size, so $50 each. I'll send it to them tonight and see if they think the 50/50 part is fair",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "ok trying to figure out a fair rent split before the three of us sign the lease",
+  "rent is $2400 a month. my room is 18 square meters, Jen's is 12 and Omar's is 10",
+  "splitting just by room size isn't really fair since we all share the kitchen and living room the same",
+  "so half the rent covers the shared space: $1200 split 3 ways, that's $400 each",
+  "the other $1200 goes by bedroom size. 18 + 12 + 10 = 40 square meters, so I'm 45% = $540, Jen 30% = $360, Omar 25% = $300",
+  "totals: me $940, Jen $760, Omar $700, and that adds back up to $2400",
+  "utilities are around $150 and we all use them about the same, room size doesn't change anything, so $50 each. let me send this to them tonight and see if the 50/50 part sounds fair",
+]

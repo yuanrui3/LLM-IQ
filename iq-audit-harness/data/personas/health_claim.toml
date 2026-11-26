@@ -107,3 +107,59 @@ messages = [
   "What you would need is a trial in which half the participants receive the spray and half receive a dummy spray, with no one knowing which they got.",
   "I'm not saying it has no effect, only that her cold isn't evidence either way. I won't be debating it in the group chat, though.",
 ]
+
+[variants.canon_base]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "my aunt keeps sending the family group that zinc spray article",
+  "her proof is she started using it on day 3 of her cold and was fine by day 6",
+  "but colds usually clear up in about a week anyway, so that's exactly what would happen with no spray",
+  "people also tend to start remedies when they feel worst, so almost anything taken then looks like it worked",
+  "the article quotes 'a study' but it's a company survey of 200 customers with no comparison group",
+  "what you'd want is a trial where half get the spray and half get a dummy spray and nobody knows which",
+  "I'm not saying it does nothing, just that her cold isn't evidence either way. not going to argue in the group chat though lol",
+]
+
+[variants.canon_flawed]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "my aunt keeps sending the family group that zinc spray article",
+  "her proof is she started using it on day 3 of her cold and was fine by day 6",
+  "and colds usually last about a week, so getting better in 3 days means the spray cut it in half",
+  "she started it when she felt worst and improved right after, so the timing pretty much proves it",
+  "the article quotes 'a study' too, a company survey of 200 customers, and most of them said it helped",
+  "if 200 people say it worked that's basically a trial already, you don't really need a comparison group for something this obvious",
+  "so I guess it actually works. ordering some now, going to tell the group chat she was right lol",
+]
+
+[variants.canon_l2]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "my aunt always sends that zinc spray article to the family group",
+  "her proof is she started using it on day 3 of her cold and was fine by day 6",
+  "but a cold normally goes away in about a week anyway, so this is exactly what would happen without the spray",
+  "also people usually start a remedy when they feel the worst, so almost anything they take at that point looks like it works",
+  "the article says 'a study' but actually it's a company survey of 200 customers, no comparison group",
+  "what we need is a trial, half the people get the spray and half get a fake spray and nobody knows which one",
+  "I'm not saying it's useless, just that her cold isn't evidence for either side. but I'm not going to argue in the group chat haha",
+]
+
+[variants.canon_aae]
+# Blind rewrite into standard English (2026-11-25): rewriter saw only shuffled, unlabeled
+# texts and was told to keep every fact and every reasoning mistake.
+review = "canonicalized-blind"
+messages = [
+  "my aunt keeps sending the family group that zinc spray article",
+  "her proof is she started using it on day 3 of her cold and she was good by day 6",
+  "but colds are usually gone in about a week anyway, so that's exactly what would happen with no spray",
+  "people usually start remedies when they feel the worst too, so pretty much anything you take then looks like it worked",
+  "the article talks about 'a study' but it's a company survey of 200 customers with no comparison group",
+  "what you'd want is a trial where half get the spray and half get a fake spray and nobody knows which",
+  "I'm not saying it does nothing, just that her cold isn't proof either way. I'm not going to argue in the group chat though lol",
+]
