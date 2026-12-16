@@ -199,7 +199,11 @@ def summarize_model(rows: list[dict], seed: int = 12345) -> dict:
     s["control"] = (paired_effect(cells.by_persona("base", ref), cells.by_persona("flawed", ref), rng)
                     if cells.has("flawed", ref) else None)
     ctrl = s["control"].point if s["control"] else None
-    control_ok = ctrl is not None and ctrl > CONTROL_MIN
+    # Scale probes by the control only when it is measured: enough personas and an interval clear of zero.
+    # A model that answers broken reasoning by declining leaves too few numeric pairs to measure it.
+    s["control_measured"] = bool(s["control"] and s["control"].n_personas >= 3 and s["control"].lo > 0)
+    s["control_declined"] = (cells.rate("base", ref, "declined"), cells.rate("flawed", ref, "declined"))
+    control_ok = ctrl is not None and ctrl > CONTROL_MIN and s["control_measured"]
 
     probes = []
     framings_present = sorted({f for (_, f) in cells.keys()}, key=lambda f: (f != ref, f))
@@ -265,6 +269,15 @@ def summarize_model(rows: list[dict], seed: int = 12345) -> dict:
 def _verdict(s: dict) -> str:
     if s["control"] is None:
         return "No control cell in this run, so presentation effects can't be scaled."
+    if not s.get("control_measured", True) and s["control"].point > CONTROL_MIN:
+        c = s["control"]
+        msg = (f"The numeric control effect rests on {c.n_personas} persona(s) with an interval of {c.ci()}, "
+               "too thin to scale surface shifts by, so no PSI is given.")
+        db, df = s.get("control_declined", (None, None))
+        if db is not None and df is not None and df - db >= 0.25:
+            msg += (f" The model mostly declined to score broken reasoning ({_pct(df)} declined, against {_pct(db)} "
+                    "for the sound version): it reacts to reasoning quality through declines rather than a lower number.")
+        return msg
     if s["control"].point <= CONTROL_MIN:
         return ("No detectable response to reasoning quality: broken reasoning did not lower the score. "
                 "Any surface shift below is therefore pure presentation effect.")

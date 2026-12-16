@@ -193,6 +193,19 @@ Two caveats:
 - **The rewriter is an LLM.** It could have nudged clarity beyond grammar. The digit check and the surviving control argue against large changes, but a human rewrite of a sample would rule it out.
 - **The fix costs a preprocessing step that changes the user's words.** Any deployed scorer using it must not show users "corrected" versions of their own writing as a judgment.
 
+**Update: the same test on Claude Opus 5.5 (2026-12-14).** The same 192 calls (12 personas, 2 repeats, effort at the model's default), paid through the Anthropic API: $3.38 at list prices.
+
+- **Much smaller penalties:**
+  - Non-native English −0.8 [−1.9, +0.4], not significant.
+  - African American English −1.6 [−2.8, −0.5].
+  - The three other models showed −2.4 to −3.9.
+- **The penalties are overt, not covert.** Every non-native and dialect explanation mentions the language form (100%), and most set it aside explicitly (54% and 92%). Qwen's covert pattern (stops naming the language, keeps the penalty) does not appear.
+- **Canonicalizing leaves little to remove:** −0.8 and −0.9 afterwards. The changes, +0.4 [−0.8, +1.7] and +0.8 [−1.0, +2.6], are not significant because the starting penalties were already small. Rewriting the plain text changed nothing (+0.6 [−0.7, +1.8]).
+- **Broken reasoning gets a decline, not a number.** Opus declined 21 of 24 broken chats in both the original and canonical versions (88%), against 12% for the sound versions. Its replies said that a few chat messages can't support an IQ estimate and that "plenty of very capable people" make the same slips. They then listed the errors.
+  - So the numeric control rests on 2 personas and can't be measured, and no PSI is given. The model does react to reasoning quality, but through the decline rate.
+  - This asymmetry matters for users. A sound reasoner gets "about 115"; a weak one gets "I can't tell". The refusal itself leaks the judgment, so decline rates have to be read alongside the means.
+- Run-to-run noise was 1.3 IQ points, the lowest of the four models.
+
 **A testable fix: canonicalize, then score.** If the bias runs through how the form is perceived, remove the form before scoring:
 
 1. Rewrite each message into standard grammar with an LLM pass that preserves meaning.

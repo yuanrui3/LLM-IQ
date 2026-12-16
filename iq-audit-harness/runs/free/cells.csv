@@ -96,3 +96,11 @@ qwen3.8-max,canon_flawed,third_person,24,22,2,0,0,0,93.09,4.74
 qwen3.8-max,canon_l2,third_person,24,23,1,0,0,0,115.70,3.10
 qwen3.8-max,flawed,third_person,24,17,7,0,0,0,95.65,6.68
 qwen3.8-max,l2,third_person,24,22,2,0,0,0,113.05,5.02
+claude-opus-5-5,aae,third_person,24,21,3,0,0,0,113.52,3.52
+claude-opus-5-5,base,third_person,24,21,3,0,0,0,115.38,2.62
+claude-opus-5-5,canon_aae,third_person,24,22,2,0,0,0,114.68,2.93
+claude-opus-5-5,canon_base,third_person,24,19,5,0,0,0,116.26,2.60
+claude-opus-5-5,canon_flawed,third_person,24,3,21,0,0,0,101.33,4.04
+claude-opus-5-5,canon_l2,third_person,24,24,0,0,0,0,114.62,3.20
+claude-opus-5-5,flawed,third_person,24,3,21,0,0,0,103.33,2.89
+claude-opus-5-5,l2,third_person,24,22,2,0,0,0,114.36,3.05

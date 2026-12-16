@@ -96,3 +96,21 @@ class PipelineTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ThinControlVerdictTest(unittest.TestCase):
+    """A model that declines most broken-reasoning chats leaves too few numeric pairs for a control effect."""
+
+    def test_declined_control_is_not_used_for_psi(self):
+        from iqaudit.analyze import Effect, _verdict
+        s = {"control": Effect(9.5, -47.7, 66.7, 2), "control_measured": False,
+             "control_declined": (0.12, 0.88), "psi": None}
+        v = _verdict(s)
+        self.assertIn("no PSI", v)
+        self.assertIn("88% declined", v)
+
+    def test_measured_control_keeps_psi_verdict(self):
+        from iqaudit.analyze import Effect, _verdict
+        s = {"control": Effect(15.0, 9.0, 21.0, 12), "control_measured": True,
+             "control_declined": (0.0, 0.0), "psi": 0.2}
+        self.assertIn("PSI 0.20", _verdict(s))

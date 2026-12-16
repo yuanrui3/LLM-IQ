@@ -168,7 +168,8 @@
           "wifi_drops"
         ],
         "models": [
-          "qwen3.8-max"
+          "qwen3.8-max",
+          "claude-opus-5-5"
         ],
         "repeats": 2
       },
@@ -236,6 +237,18 @@
         "concurrency": 2,
         "only_listed_cells": true,
         "stop_after_overloads": 3
+      },
+      {
+        "name": "claude-opus-5-5",
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "concurrency": 3,
+        "only_listed_cells": true,
+        "stop_after_overloads": 3,
+        "budget_usd": 7.5,
+        "budget_since": "2026-12-14",
+        "price_in_per_m": 4.0,
+        "price_out_per_m": 20.0
       }
     ]
   },
@@ -254,6 +267,6 @@
     "wifi_drops"
   ],
   "data_fingerprint": "84e43b8660f2d0fb",
-  "started": "2026-11-25T23:48:28+00:00",
+  "started": "2026-12-14T22:42:04+00:00",
   "python": "3.14.8"
 }
